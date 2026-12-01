@@ -115,6 +115,7 @@ namespace Pulumi.SignalFx
         /// List of properties that should not be displayed in the chart legend (i.e. dimension names). All the properties are visible by default. Deprecated, please use `LegendOptionsFields`.
         /// </summary>
         [Output("legendFieldsToHides")]
+        [Obsolete(@"Please use legend_options_fields")]
         public Output<ImmutableArray<string>> LegendFieldsToHides { get; private set; } = null!;
 
         /// <summary>

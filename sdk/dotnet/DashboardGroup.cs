@@ -147,12 +147,14 @@ namespace Pulumi.SignalFx
         /// Team IDs that have write access to this dashboard group. Remember to use an admin's token if using this feature and to include that admin's team (or user id in `AuthorizedWriterTeams`). **Note:** Deprecated use `Permissions` instead.
         /// </summary>
         [Output("authorizedWriterTeams")]
+        [Obsolete(@"Please use permissions field now")]
         public Output<ImmutableArray<string>> AuthorizedWriterTeams { get; private set; } = null!;
 
         /// <summary>
         /// User IDs that have write access to this dashboard group. Remember to use an admin's token if using this feature and to include that admin's user id (or team id in `AuthorizedWriterTeams`). **Note:** Deprecated use `Permissions` instead.
         /// </summary>
         [Output("authorizedWriterUsers")]
+        [Obsolete(@"Please use permissions field now")]
         public Output<ImmutableArray<string>> AuthorizedWriterUsers { get; private set; } = null!;
 
         /// <summary>

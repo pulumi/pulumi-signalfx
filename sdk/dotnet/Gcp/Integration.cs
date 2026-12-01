@@ -130,6 +130,7 @@ namespace Pulumi.SignalFx.Gcp
         /// Please use `WorkloadIdentityFederationConfig` with `Projects` instead.
         /// </summary>
         [Output("projectWifConfigs")]
+        [Obsolete(@"Please use WorkloadIdentityFederationConfig with projects instead")]
         public Output<ImmutableArray<Outputs.IntegrationProjectWifConfig>> ProjectWifConfigs { get; private set; } = null!;
 
         /// <summary>

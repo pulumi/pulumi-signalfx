@@ -130,6 +130,7 @@ namespace Pulumi.SignalFx.Aws
         /// **Deprecated** (Optional) Enable the AWS logs synchronization. Note that this requires the inclusion of `"logs:DescribeLogGroups"`, `"logs:DeleteSubscriptionFilter"`, `"logs:DescribeSubscriptionFilters"`, `"logs:PutSubscriptionFilter"`, and `"s3:GetBucketLogging"`, `"s3:GetBucketNotification"`, `"s3:PutBucketNotification"` permissions. Additional permissions may be required to capture logs from specific AWS services.
         /// </summary>
         [Output("enableLogsSync")]
+        [Obsolete(@"enable_logs_sync field is no longer used and will be removed in a next major release.")]
         public Output<bool> EnableLogsSync { get; private set; } = null!;
 
         /// <summary>
@@ -338,6 +339,7 @@ namespace Pulumi.SignalFx.Aws
         /// **Deprecated** (Optional) Enable the AWS logs synchronization. Note that this requires the inclusion of `"logs:DescribeLogGroups"`, `"logs:DeleteSubscriptionFilter"`, `"logs:DescribeSubscriptionFilters"`, `"logs:PutSubscriptionFilter"`, and `"s3:GetBucketLogging"`, `"s3:GetBucketNotification"`, `"s3:PutBucketNotification"` permissions. Additional permissions may be required to capture logs from specific AWS services.
         /// </summary>
         [Input("enableLogsSync")]
+        [Obsolete(@"enable_logs_sync field is no longer used and will be removed in a next major release.")]
         public Input<bool>? EnableLogsSync { get; set; }
 
         /// <summary>
@@ -556,6 +558,7 @@ namespace Pulumi.SignalFx.Aws
         /// **Deprecated** (Optional) Enable the AWS logs synchronization. Note that this requires the inclusion of `"logs:DescribeLogGroups"`, `"logs:DeleteSubscriptionFilter"`, `"logs:DescribeSubscriptionFilters"`, `"logs:PutSubscriptionFilter"`, and `"s3:GetBucketLogging"`, `"s3:GetBucketNotification"`, `"s3:PutBucketNotification"` permissions. Additional permissions may be required to capture logs from specific AWS services.
         /// </summary>
         [Input("enableLogsSync")]
+        [Obsolete(@"enable_logs_sync field is no longer used and will be removed in a next major release.")]
         public Input<bool>? EnableLogsSync { get; set; }
 
         /// <summary>
