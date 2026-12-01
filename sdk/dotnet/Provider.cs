@@ -34,6 +34,7 @@ namespace Pulumi.SignalFx
         /// Application URL for your Splunk Observability Cloud org, often customized for organizations using SSO
         /// </summary>
         [Output("customAppUrl")]
+        [Obsolete(@"Remove the definition, the provider will automatically populate the custom app URL as needed")]
         public Output<string?> CustomAppUrl { get; private set; } = null!;
 
         /// <summary>
@@ -119,6 +120,7 @@ namespace Pulumi.SignalFx
         /// Application URL for your Splunk Observability Cloud org, often customized for organizations using SSO
         /// </summary>
         [Input("customAppUrl")]
+        [Obsolete(@"Remove the definition, the provider will automatically populate the custom app URL as needed")]
         public Input<string>? CustomAppUrl { get; set; }
 
         /// <summary>

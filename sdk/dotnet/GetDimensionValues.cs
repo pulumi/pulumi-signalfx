@@ -62,8 +62,7 @@ namespace Pulumi.SignalFx
         ///             {
         ///                 ChartIds = Std.Toset.Invoke(new()
         ///                 {
-        ///                     Input = hostCharts.Select(v =&gt; 
-        ///                     {
+        ///                     Input = hostCharts.Select(v =&gt; {
         ///                         return v.Id;
         ///                     }).ToList(),
         ///                 }).Result,
@@ -130,8 +129,7 @@ namespace Pulumi.SignalFx
         ///             {
         ///                 ChartIds = Std.Toset.Invoke(new()
         ///                 {
-        ///                     Input = hostCharts.Select(v =&gt; 
-        ///                     {
+        ///                     Input = hostCharts.Select(v =&gt; {
         ///                         return v.Id;
         ///                     }).ToList(),
         ///                 }).Result,
@@ -198,8 +196,7 @@ namespace Pulumi.SignalFx
         ///             {
         ///                 ChartIds = Std.Toset.Invoke(new()
         ///                 {
-        ///                     Input = hostCharts.Select(v =&gt; 
-        ///                     {
+        ///                     Input = hostCharts.Select(v =&gt; {
         ///                         return v.Id;
         ///                     }).ToList(),
         ///                 }).Result,
