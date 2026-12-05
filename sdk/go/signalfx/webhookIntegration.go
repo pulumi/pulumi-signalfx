@@ -36,6 +36,7 @@ import (
 //				Url:             pulumi.String("https://www.example.com"),
 //				SharedSecret:    pulumi.String("abc1234"),
 //				Method:          pulumi.String("POST"),
+//				MtlsEnabled:     pulumi.Bool(true),
 //				PayloadTemplate: pulumi.String("{\n  \\\"incidentId\\\": \\\"{{{incidentId}}}\\\"\n}\n"),
 //				Headers: signalfx.WebhookIntegrationHeaderArray{
 //					&signalfx.WebhookIntegrationHeaderArgs{
@@ -61,6 +62,8 @@ type WebhookIntegration struct {
 	Headers WebhookIntegrationHeaderArrayOutput `pulumi:"headers"`
 	// HTTP method used for the webhook request, such as 'GET', 'POST' and 'PUT'
 	Method pulumi.StringPtrOutput `pulumi:"method"`
+	// Whether mutual TLS is enabled for the webhook integration
+	MtlsEnabled pulumi.BoolPtrOutput `pulumi:"mtlsEnabled"`
 	// Name of the integration.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Template for the payload to be sent with the webhook request in JSON format
@@ -120,6 +123,8 @@ type webhookIntegrationState struct {
 	Headers []WebhookIntegrationHeader `pulumi:"headers"`
 	// HTTP method used for the webhook request, such as 'GET', 'POST' and 'PUT'
 	Method *string `pulumi:"method"`
+	// Whether mutual TLS is enabled for the webhook integration
+	MtlsEnabled *bool `pulumi:"mtlsEnabled"`
 	// Name of the integration.
 	Name *string `pulumi:"name"`
 	// Template for the payload to be sent with the webhook request in JSON format
@@ -136,6 +141,8 @@ type WebhookIntegrationState struct {
 	Headers WebhookIntegrationHeaderArrayInput
 	// HTTP method used for the webhook request, such as 'GET', 'POST' and 'PUT'
 	Method pulumi.StringPtrInput
+	// Whether mutual TLS is enabled for the webhook integration
+	MtlsEnabled pulumi.BoolPtrInput
 	// Name of the integration.
 	Name pulumi.StringPtrInput
 	// Template for the payload to be sent with the webhook request in JSON format
@@ -162,6 +169,8 @@ type webhookIntegrationArgs struct {
 	Headers []WebhookIntegrationHeader `pulumi:"headers"`
 	// HTTP method used for the webhook request, such as 'GET', 'POST' and 'PUT'
 	Method *string `pulumi:"method"`
+	// Whether mutual TLS is enabled for the webhook integration
+	MtlsEnabled *bool `pulumi:"mtlsEnabled"`
 	// Name of the integration.
 	Name *string `pulumi:"name"`
 	// Template for the payload to be sent with the webhook request in JSON format
@@ -179,6 +188,8 @@ type WebhookIntegrationArgs struct {
 	Headers WebhookIntegrationHeaderArrayInput
 	// HTTP method used for the webhook request, such as 'GET', 'POST' and 'PUT'
 	Method pulumi.StringPtrInput
+	// Whether mutual TLS is enabled for the webhook integration
+	MtlsEnabled pulumi.BoolPtrInput
 	// Name of the integration.
 	Name pulumi.StringPtrInput
 	// Template for the payload to be sent with the webhook request in JSON format
@@ -288,6 +299,11 @@ func (o WebhookIntegrationOutput) Headers() WebhookIntegrationHeaderArrayOutput 
 // HTTP method used for the webhook request, such as 'GET', 'POST' and 'PUT'
 func (o WebhookIntegrationOutput) Method() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *WebhookIntegration) pulumi.StringPtrOutput { return v.Method }).(pulumi.StringPtrOutput)
+}
+
+// Whether mutual TLS is enabled for the webhook integration
+func (o WebhookIntegrationOutput) MtlsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WebhookIntegration) pulumi.BoolPtrOutput { return v.MtlsEnabled }).(pulumi.BoolPtrOutput)
 }
 
 // Name of the integration.

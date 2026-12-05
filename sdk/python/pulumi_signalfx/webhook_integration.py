@@ -24,6 +24,7 @@ class WebhookIntegrationArgs:
                  enabled: pulumi.Input[_builtins.bool],
                  headers: pulumi.Input[Optional[Sequence[pulumi.Input['WebhookIntegrationHeaderArgs']]]] = None,
                  method: pulumi.Input[Optional[_builtins.str]] = None,
+                 mtls_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  payload_template: pulumi.Input[Optional[_builtins.str]] = None,
                  shared_secret: pulumi.Input[Optional[_builtins.str]] = None,
@@ -34,6 +35,7 @@ class WebhookIntegrationArgs:
         :param pulumi.Input[_builtins.bool] enabled: Whether the integration is enabled.
         :param pulumi.Input[Sequence[pulumi.Input['WebhookIntegrationHeaderArgs']]] headers: A header to send with the request
         :param pulumi.Input[_builtins.str] method: HTTP method used for the webhook request, such as 'GET', 'POST' and 'PUT'
+        :param pulumi.Input[_builtins.bool] mtls_enabled: Whether mutual TLS is enabled for the webhook integration
         :param pulumi.Input[_builtins.str] name: Name of the integration.
         :param pulumi.Input[_builtins.str] payload_template: Template for the payload to be sent with the webhook request in JSON format
         :param pulumi.Input[_builtins.str] url: The URL to request
@@ -43,6 +45,8 @@ class WebhookIntegrationArgs:
             pulumi.set(__self__, "headers", headers)
         if method is not None:
             pulumi.set(__self__, "method", method)
+        if mtls_enabled is not None:
+            pulumi.set(__self__, "mtls_enabled", mtls_enabled)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if payload_template is not None:
@@ -87,6 +91,18 @@ class WebhookIntegrationArgs:
     @method.setter
     def method(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "method", value)
+
+    @_builtins.property
+    @pulumi.getter(name="mtlsEnabled")
+    def mtls_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether mutual TLS is enabled for the webhook integration
+        """
+        return pulumi.get(self, "mtls_enabled")
+
+    @mtls_enabled.setter
+    def mtls_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "mtls_enabled", value)
 
     @_builtins.property
     @pulumi.getter
@@ -140,6 +156,7 @@ class _WebhookIntegrationState:
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  headers: pulumi.Input[Optional[Sequence[pulumi.Input['WebhookIntegrationHeaderArgs']]]] = None,
                  method: pulumi.Input[Optional[_builtins.str]] = None,
+                 mtls_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  payload_template: pulumi.Input[Optional[_builtins.str]] = None,
                  shared_secret: pulumi.Input[Optional[_builtins.str]] = None,
@@ -150,6 +167,7 @@ class _WebhookIntegrationState:
         :param pulumi.Input[_builtins.bool] enabled: Whether the integration is enabled.
         :param pulumi.Input[Sequence[pulumi.Input['WebhookIntegrationHeaderArgs']]] headers: A header to send with the request
         :param pulumi.Input[_builtins.str] method: HTTP method used for the webhook request, such as 'GET', 'POST' and 'PUT'
+        :param pulumi.Input[_builtins.bool] mtls_enabled: Whether mutual TLS is enabled for the webhook integration
         :param pulumi.Input[_builtins.str] name: Name of the integration.
         :param pulumi.Input[_builtins.str] payload_template: Template for the payload to be sent with the webhook request in JSON format
         :param pulumi.Input[_builtins.str] url: The URL to request
@@ -160,6 +178,8 @@ class _WebhookIntegrationState:
             pulumi.set(__self__, "headers", headers)
         if method is not None:
             pulumi.set(__self__, "method", method)
+        if mtls_enabled is not None:
+            pulumi.set(__self__, "mtls_enabled", mtls_enabled)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if payload_template is not None:
@@ -204,6 +224,18 @@ class _WebhookIntegrationState:
     @method.setter
     def method(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "method", value)
+
+    @_builtins.property
+    @pulumi.getter(name="mtlsEnabled")
+    def mtls_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether mutual TLS is enabled for the webhook integration
+        """
+        return pulumi.get(self, "mtls_enabled")
+
+    @mtls_enabled.setter
+    def mtls_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "mtls_enabled", value)
 
     @_builtins.property
     @pulumi.getter
@@ -260,6 +292,7 @@ class WebhookIntegration(pulumi.CustomResource):
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  headers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WebhookIntegrationHeaderArgs', 'WebhookIntegrationHeaderArgsDict', 'outputs.WebhookIntegrationHeader']]]]] = None,
                  method: pulumi.Input[Optional[_builtins.str]] = None,
+                 mtls_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  payload_template: pulumi.Input[Optional[_builtins.str]] = None,
                  shared_secret: pulumi.Input[Optional[_builtins.str]] = None,
@@ -282,6 +315,7 @@ class WebhookIntegration(pulumi.CustomResource):
             url="https://www.example.com",
             shared_secret="abc1234",
             method="POST",
+            mtls_enabled=True,
             payload_template=\"\"\"{
           \\"incidentId\\": \\"{{{incidentId}}}\\"
         }
@@ -298,6 +332,7 @@ class WebhookIntegration(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] enabled: Whether the integration is enabled.
         :param pulumi.Input[Sequence[pulumi.Input[Union['WebhookIntegrationHeaderArgs', 'WebhookIntegrationHeaderArgsDict', 'outputs.WebhookIntegrationHeader']]]] headers: A header to send with the request
         :param pulumi.Input[_builtins.str] method: HTTP method used for the webhook request, such as 'GET', 'POST' and 'PUT'
+        :param pulumi.Input[_builtins.bool] mtls_enabled: Whether mutual TLS is enabled for the webhook integration
         :param pulumi.Input[_builtins.str] name: Name of the integration.
         :param pulumi.Input[_builtins.str] payload_template: Template for the payload to be sent with the webhook request in JSON format
         :param pulumi.Input[_builtins.str] url: The URL to request
@@ -325,6 +360,7 @@ class WebhookIntegration(pulumi.CustomResource):
             url="https://www.example.com",
             shared_secret="abc1234",
             method="POST",
+            mtls_enabled=True,
             payload_template=\"\"\"{
           \\"incidentId\\": \\"{{{incidentId}}}\\"
         }
@@ -354,6 +390,7 @@ class WebhookIntegration(pulumi.CustomResource):
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  headers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WebhookIntegrationHeaderArgs', 'WebhookIntegrationHeaderArgsDict', 'outputs.WebhookIntegrationHeader']]]]] = None,
                  method: pulumi.Input[Optional[_builtins.str]] = None,
+                 mtls_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  payload_template: pulumi.Input[Optional[_builtins.str]] = None,
                  shared_secret: pulumi.Input[Optional[_builtins.str]] = None,
@@ -372,6 +409,7 @@ class WebhookIntegration(pulumi.CustomResource):
             __props__.__dict__["enabled"] = enabled
             __props__.__dict__["headers"] = None if headers is None else pulumi.Output.secret(headers)
             __props__.__dict__["method"] = method
+            __props__.__dict__["mtls_enabled"] = mtls_enabled
             __props__.__dict__["name"] = name
             __props__.__dict__["payload_template"] = payload_template
             __props__.__dict__["shared_secret"] = None if shared_secret is None else pulumi.Output.secret(shared_secret)
@@ -391,6 +429,7 @@ class WebhookIntegration(pulumi.CustomResource):
             enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             headers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WebhookIntegrationHeaderArgs', 'WebhookIntegrationHeaderArgsDict', 'outputs.WebhookIntegrationHeader']]]]] = None,
             method: pulumi.Input[Optional[_builtins.str]] = None,
+            mtls_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             payload_template: pulumi.Input[Optional[_builtins.str]] = None,
             shared_secret: pulumi.Input[Optional[_builtins.str]] = None,
@@ -405,6 +444,7 @@ class WebhookIntegration(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] enabled: Whether the integration is enabled.
         :param pulumi.Input[Sequence[pulumi.Input[Union['WebhookIntegrationHeaderArgs', 'WebhookIntegrationHeaderArgsDict', 'outputs.WebhookIntegrationHeader']]]] headers: A header to send with the request
         :param pulumi.Input[_builtins.str] method: HTTP method used for the webhook request, such as 'GET', 'POST' and 'PUT'
+        :param pulumi.Input[_builtins.bool] mtls_enabled: Whether mutual TLS is enabled for the webhook integration
         :param pulumi.Input[_builtins.str] name: Name of the integration.
         :param pulumi.Input[_builtins.str] payload_template: Template for the payload to be sent with the webhook request in JSON format
         :param pulumi.Input[_builtins.str] url: The URL to request
@@ -416,6 +456,7 @@ class WebhookIntegration(pulumi.CustomResource):
         __props__.__dict__["enabled"] = enabled
         __props__.__dict__["headers"] = headers
         __props__.__dict__["method"] = method
+        __props__.__dict__["mtls_enabled"] = mtls_enabled
         __props__.__dict__["name"] = name
         __props__.__dict__["payload_template"] = payload_template
         __props__.__dict__["shared_secret"] = shared_secret
@@ -428,6 +469,7 @@ class WebhookIntegration(pulumi.CustomResource):
             enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             headers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['WebhookIntegrationHeaderArgs', 'WebhookIntegrationHeaderArgsDict', 'outputs.WebhookIntegrationHeader']]]]] = None,
             method: pulumi.Input[Optional[_builtins.str]] = None,
+            mtls_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             payload_template: pulumi.Input[Optional[_builtins.str]] = None,
             shared_secret: pulumi.Input[Optional[_builtins.str]] = None,
@@ -436,6 +478,7 @@ class WebhookIntegration(pulumi.CustomResource):
         __props__["enabled"] = enabled
         __props__["headers"] = headers
         __props__["method"] = method
+        __props__["mtlsEnabled"] = mtls_enabled
         __props__["name"] = name
         __props__["payloadTemplate"] = payload_template
         __props__["sharedSecret"] = shared_secret
@@ -465,6 +508,14 @@ class WebhookIntegration(pulumi.CustomResource):
         HTTP method used for the webhook request, such as 'GET', 'POST' and 'PUT'
         """
         return pulumi.get(self, "method")
+
+    @_builtins.property
+    @pulumi.getter(name="mtlsEnabled")
+    def mtls_enabled(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        Whether mutual TLS is enabled for the webhook integration
+        """
+        return pulumi.get(self, "mtls_enabled")
 
     @_builtins.property
     @pulumi.getter

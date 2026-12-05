@@ -23,6 +23,7 @@ import * as utilities from "./utilities";
  *     url: "https://www.example.com",
  *     sharedSecret: "abc1234",
  *     method: "POST",
+ *     mtlsEnabled: true,
  *     payloadTemplate: `{
  *   \\"incidentId\\": \\"{{{incidentId}}}\\"
  * }
@@ -86,6 +87,10 @@ export class WebhookIntegration extends pulumi.CustomResource {
      */
     declare public readonly method: pulumi.Output<string | undefined>;
     /**
+     * Whether mutual TLS is enabled for the webhook integration
+     */
+    declare public readonly mtlsEnabled: pulumi.Output<boolean | undefined>;
+    /**
      * Name of the integration.
      */
     declare public readonly name: pulumi.Output<string>;
@@ -115,6 +120,7 @@ export class WebhookIntegration extends pulumi.CustomResource {
             resourceInputs["enabled"] = state?.enabled;
             resourceInputs["headers"] = state?.headers;
             resourceInputs["method"] = state?.method;
+            resourceInputs["mtlsEnabled"] = state?.mtlsEnabled;
             resourceInputs["name"] = state?.name;
             resourceInputs["payloadTemplate"] = state?.payloadTemplate;
             resourceInputs["sharedSecret"] = state?.sharedSecret;
@@ -127,6 +133,7 @@ export class WebhookIntegration extends pulumi.CustomResource {
             resourceInputs["enabled"] = args?.enabled;
             resourceInputs["headers"] = args?.headers ? pulumi.secret(args.headers) : undefined;
             resourceInputs["method"] = args?.method;
+            resourceInputs["mtlsEnabled"] = args?.mtlsEnabled;
             resourceInputs["name"] = args?.name;
             resourceInputs["payloadTemplate"] = args?.payloadTemplate;
             resourceInputs["sharedSecret"] = args?.sharedSecret ? pulumi.secret(args.sharedSecret) : undefined;
@@ -155,6 +162,10 @@ export interface WebhookIntegrationState {
      * HTTP method used for the webhook request, such as 'GET', 'POST' and 'PUT'
      */
     method?: pulumi.Input<string | undefined>;
+    /**
+     * Whether mutual TLS is enabled for the webhook integration
+     */
+    mtlsEnabled?: pulumi.Input<boolean | undefined>;
     /**
      * Name of the integration.
      */
@@ -186,6 +197,10 @@ export interface WebhookIntegrationArgs {
      * HTTP method used for the webhook request, such as 'GET', 'POST' and 'PUT'
      */
     method?: pulumi.Input<string | undefined>;
+    /**
+     * Whether mutual TLS is enabled for the webhook integration
+     */
+    mtlsEnabled?: pulumi.Input<boolean | undefined>;
     /**
      * Name of the integration.
      */
