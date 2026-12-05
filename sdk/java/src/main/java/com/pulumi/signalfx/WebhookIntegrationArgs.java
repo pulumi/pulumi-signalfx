@@ -65,6 +65,21 @@ public final class WebhookIntegrationArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
+     * Whether mutual TLS is enabled for the webhook integration
+     * 
+     */
+    @Import(name="mtlsEnabled")
+    private @Nullable Output<Boolean> mtlsEnabled;
+
+    /**
+     * @return Whether mutual TLS is enabled for the webhook integration
+     * 
+     */
+    public Optional<Output<Boolean>> mtlsEnabled() {
+        return Optional.ofNullable(this.mtlsEnabled);
+    }
+
+    /**
      * Name of the integration.
      * 
      */
@@ -122,6 +137,7 @@ public final class WebhookIntegrationArgs extends com.pulumi.resources.ResourceA
         this.enabled = $.enabled;
         this.headers = $.headers;
         this.method = $.method;
+        this.mtlsEnabled = $.mtlsEnabled;
         this.name = $.name;
         this.payloadTemplate = $.payloadTemplate;
         this.sharedSecret = $.sharedSecret;
@@ -217,6 +233,27 @@ public final class WebhookIntegrationArgs extends com.pulumi.resources.ResourceA
          */
         public Builder method(String method) {
             return method(Output.of(method));
+        }
+
+        /**
+         * @param mtlsEnabled Whether mutual TLS is enabled for the webhook integration
+         * 
+         * @return builder
+         * 
+         */
+        public Builder mtlsEnabled(@Nullable Output<Boolean> mtlsEnabled) {
+            $.mtlsEnabled = mtlsEnabled;
+            return this;
+        }
+
+        /**
+         * @param mtlsEnabled Whether mutual TLS is enabled for the webhook integration
+         * 
+         * @return builder
+         * 
+         */
+        public Builder mtlsEnabled(Boolean mtlsEnabled) {
+            return mtlsEnabled(Output.of(mtlsEnabled));
         }
 
         /**

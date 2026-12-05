@@ -31,6 +31,7 @@ namespace Pulumi.SignalFx
     ///         Url = "https://www.example.com",
     ///         SharedSecret = "abc1234",
     ///         Method = "POST",
+    ///         MtlsEnabled = true,
     ///         PayloadTemplate = @"{
     ///   \""incidentId\"": \""{{{incidentId}}}\""
     /// }
@@ -68,6 +69,12 @@ namespace Pulumi.SignalFx
         /// </summary>
         [Output("method")]
         public Output<string?> Method { get; private set; } = null!;
+
+        /// <summary>
+        /// Whether mutual TLS is enabled for the webhook integration
+        /// </summary>
+        [Output("mtlsEnabled")]
+        public Output<bool?> MtlsEnabled { get; private set; } = null!;
 
         /// <summary>
         /// Name of the integration.
@@ -170,6 +177,12 @@ namespace Pulumi.SignalFx
         public Input<string>? Method { get; set; }
 
         /// <summary>
+        /// Whether mutual TLS is enabled for the webhook integration
+        /// </summary>
+        [Input("mtlsEnabled")]
+        public Input<bool>? MtlsEnabled { get; set; }
+
+        /// <summary>
         /// Name of the integration.
         /// </summary>
         [Input("name")]
@@ -234,6 +247,12 @@ namespace Pulumi.SignalFx
         /// </summary>
         [Input("method")]
         public Input<string>? Method { get; set; }
+
+        /// <summary>
+        /// Whether mutual TLS is enabled for the webhook integration
+        /// </summary>
+        [Input("mtlsEnabled")]
+        public Input<bool>? MtlsEnabled { get; set; }
 
         /// <summary>
         /// Name of the integration.

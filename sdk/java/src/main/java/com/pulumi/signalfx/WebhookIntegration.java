@@ -53,6 +53,7 @@ import javax.annotation.Nullable;
  *             .url("https://www.example.com")
  *             .sharedSecret("abc1234")
  *             .method("POST")
+ *             .mtlsEnabled(true)
  *             .payloadTemplate("""
  * }{{@code
  *   }&#92;{@code "incidentId}&#92;{@code ": }&#92;{@code "}{{{{@code incidentId}}}}&#92;{@code "
@@ -113,6 +114,20 @@ public class WebhookIntegration extends com.pulumi.resources.CustomResource {
      */
     public Output<Optional<String>> method() {
         return Codegen.optional(this.method);
+    }
+    /**
+     * Whether mutual TLS is enabled for the webhook integration
+     * 
+     */
+    @Export(name="mtlsEnabled", refs={Boolean.class}, tree="[0]")
+    private Output</* @Nullable */ Boolean> mtlsEnabled;
+
+    /**
+     * @return Whether mutual TLS is enabled for the webhook integration
+     * 
+     */
+    public Output<Optional<Boolean>> mtlsEnabled() {
+        return Codegen.optional(this.mtlsEnabled);
     }
     /**
      * Name of the integration.
