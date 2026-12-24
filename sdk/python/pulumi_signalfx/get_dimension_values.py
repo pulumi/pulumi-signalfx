@@ -147,8 +147,8 @@ def get_dimension_values(limit: Optional[_builtins.int] = None,
         order_by=pulumi.get(__ret__, 'order_by'),
         query=pulumi.get(__ret__, 'query'),
         values=pulumi.get(__ret__, 'values'))
-def get_dimension_values_output(limit: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                order_by: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+def get_dimension_values_output(limit: pulumi.Input[Optional[_builtins.int]] = None,
+                                order_by: pulumi.Input[Optional[_builtins.str]] = None,
                                 query: pulumi.Input[Optional[_builtins.str]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDimensionValuesResult]:
     """
